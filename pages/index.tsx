@@ -1,4 +1,3 @@
-import { supabase } from "@/supabase/client";
 import { useEffect, useState } from "react";
 
 interface Post {
@@ -13,11 +12,9 @@ export default function Home() {
 
   useEffect( () => {
       const fetchData = async() => {
-        const { data: posts, error } = await supabase.from('posts').select('*')
-        
-        if (error) {
-          console.error("Something get wrong")
-        }
+        const response = await fetch("/api/get-posts")
+        const posts = await response.json()
+       
         
         setPosts(posts)
       }
